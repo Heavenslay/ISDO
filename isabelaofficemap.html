@@ -1,0 +1,854 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NBI · Region 2 & CAR Offices</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/index-styles.css" />
+  </head>
+  <body>
+        <nav class="navbar navbar-expand-lg custom-navbar" style="overflow: visible">
+      <div class="container-fluid" style="position: relative; overflow: visible">
+        <div style="display: flex; align-items: center; width: 100%">
+          
+          <div style="position: relative; padding-right: 20px; overflow: visible; margin-left: 100px;">
+            <a class="navbar-brand" href="isabelaofficemap.html" style="padding: 0; margin: 0; position: relative; z-index: 10; display: inline-block; transform: translateY(5px);">
+              <img
+                src="images/nbi-logo.png"
+                alt="Logo"
+                width="450"
+                height="150"
+                style="display: block; margin-bottom: -40px"
+                onerror="this.onerror = null; this.src = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22450%22%20height%3D%22150%22%20viewBox%3D%220%200%20450%20150%22%3E%3Crect%20width%3D%22450%22%20height%3D%22150%22%20fill%3D%22%233A0A0A%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFD966%22%20font-size%3D%2230%22%20font-weight%3D%22bold%22%3ENBI%3C%2Ftext%3E%3C%2Fsvg%3E';"
+              />
+            </a>
+          </div>
+
+          <div class="collapse navbar-collapse show" id="navbarSupportedContent" style="flex-grow: 0">
+            <ul class="navbar-nav" style="flex-direction: row; gap:10px">
+              
+                 <li class="nav-item">
+                <a class="navbar-red-btn" href="index.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="navbar-red-btn" href="isabelaofficemap.html">Isabela Offices</a>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle navbar-red-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  About
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="divisionsandservices.html">Divisions and Services</a></li>
+                  <li><a class="dropdown-item" href="directors.html">Directors</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle navbar-red-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Transparancy Seal                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="citizenscharter.html">Citizen's Charter</a></li>
+                  <li><a class="dropdown-item" href="freedomofinformation.html">Freedom of Information</a></li>
+                  <li><a class="dropdown-item" href="gad.html">GAD</a></li>
+                  <li><a class="dropdown-item" href="opendata.html">Open Data</a></li>
+                </ul>
+              </li>
+              
+              <li class="nav-item">
+                <a class="navbar-red-btn" href="https://clearance.nbi.gov.ph/" target="_blank" rel="noopener noreferrer">Apply for Clearance</a>
+              </li>
+              <li class="nav-item">
+                <button class="navbar-red-btn" data-bs-toggle="modal" data-bs-target="#missionVisionModal">Mission & Vision</button>
+              </li>
+            </ul>
+          </div>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" style="margin-left: auto">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <br /><br />
+
+    <div class="container-fluid p-4" style="max-width: 1500px">
+      <div class="app-container">
+        <div class="header-nbi">
+          <h1><span>NBI Isabela District and Satellite Offices</span></h1>
+          <button class="btn-gold" id="resetViewBtn" style="width: 300px">
+            reset view
+          </button>
+        </div>
+        <div class="main-panel">
+          <div id="map">
+            <svg
+              id="mapSVG"
+              viewBox="0 0 4000 4000"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <image
+                href="images/philippines.png"
+                x="0"
+                y="0"
+                width="4000"
+                height="4000"
+              />
+              <a href="#" id="isabelaLink" target="_blank" rel="noopener">
+                <image
+                  href="images/isabela.png"
+                  x="1785"
+                  y="1115"
+                  width="200"
+                  height="200"
+                  style="cursor: pointer"
+                />
+              </a>
+            </svg>
+            <div id="leafletMap"></div>
+          </div>
+          <div class="info-sidebar" id="infoPanel">
+            <div class="city-info">
+              <h2>HISTORY</h2>
+              <div class="info-card">
+    <div class="info-card-header">
+      <h3>NATIONAL BUREAU OF INVESTIGATION - ISABELA DISTRICT OFFICE (NBI-ISDO)</h3>
+    </div>
+
+    <div class="info-card-body">
+      <p>The National Bureau of Investigation is the premier investigative agency of the Republic of the Philippines. It starts as the Division of Investigation on November 13, 1936 by virtue of Commonwealth Act No. 181. It was a Division under the Department of Justice.</p>
+
+      <p>On June 19, 1947, Republic Act 157 was passed by the Congress creating the Bureau of Investigation. On October 4, 1947, the Bureau of Investigation was renamed the National Bureau of Investigation expanding at the same time its scopes, powers and functions and on June 23, 2016, RA 10867 was passed by the Congress to modernize, re-organize and expand its scopes, powers and functions.</p>
+
+      <p>This building was then erected with the help of His Excellency President Ferdinand E. Marcos. It was inaugurated on July 6, 1979 as the National Bureau of Investigation Cagayan Valley Regional Office (NBI-CAVRO) under the incumbency of Jolly R. Bugarin as the Director of the National Bureau of Investigation.</p>
+
+      <p>Further, this Office is the original seat of the NBI-CAVRO and it was initially known as the Northeastern Luzon Regional Office (NBI-NELRO) in 1960 with its first Chief, Atty Carlos Villamor. Two (2) District Offices were opened, the Tuguegarao Sub-Office(TUGSO) and the Bayombong District Office (BAYDO) both under the command of NBI-CAVRO.</p>
+
+      <p>Pursuant to the Department of Justice Department Circular No. 046 dated July 27, 2012, the NBI-CAVRO has Investigative / Administrative Jurisdiction over the entire the Cagayan Valley Region (Region 02) namely; Cagayan, Isabela, Nueva Vizcaya, Quirino, and Batanes including the three (3) Provinces of Cordillera Administrative Region (CAR) namely; Apayao, Kalinga and Ifugao.</p>
+
+      <p>The NBI field office named as NBI Tuguegarao Sub-Office, which eventually became the Tuguegarao District Office (TUGDO), was first established in Tuguegarao City, Cagayan headed by Agent-In-Charge Franklin M. Javier on July 1, 1993 during the stewardship of NBI Director Epimaco A. Velasco and under the administration of President Fidel V. Ramos.</p>
+
+      <p>However, on November 13, 2001, pursuant to Administrative Order No. 13 Series of 2001 issued by then NBI Director Reynaldo G. Wycoco, it sets the transfer of Cagayan Valley Regional Office from City of Ilagan, Isabela to Tuguegarao City, Cagayan.</p>
+
+      <p>The NBI Tuguegarao District Office (TUGDO) in Tuguegarao City, Cagayan was transferred to City of Ilagan, Isabela and was thereafter renamed as the NBI Isabela District Office (ISDO) to serve the people of the Province of Isabela.</p>
+    </div>
+
+    <div class="aic-container">
+      <div class="aic-intro">
+        Hereunder are the Agents-In-Charge (AIC) who have unselfishly served with utmost dedication for the NBI-Isabela District Office, to wit:
+      </div>
+      
+      <div class="aic-grid">
+        <div class="aic-item">
+          <span class="aic-name">ATTY. CARLOS VILLAMOR</span>
+          <span class="aic-year">1960</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. CONSTANTINO SP. JOSON</span>
+          <span class="aic-year">2003-2005</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. RAMON BALMACEDA</span>
+          <span class="aic-year">1963</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. NORMAN A. TALOZA</span>
+          <span class="aic-year">2005-2010</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. JOSE MARIANO</span>
+          <span class="aic-year">1966</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">PEDRO C. ROQUE JR., CPA</span>
+          <span class="aic-year">2010-2012</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. SALVADOR MERCADO</span>
+          <span class="aic-year">1970</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">PAUL GINO D. RIVERA, CPA</span>
+          <span class="aic-year">2012-2016</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">FRANKLIN M. JAVIER, CPA</span>
+          <span class="aic-year">1993-2001</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">TIM TIMOTEO J. REJANO, CPA</span>
+          <span class="aic-year">2016-2021</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. MARIO F. SISON</span>
+          <span class="aic-year">2001-2003</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">CHRISTOPHER B. MESA, CPA, MBA</span>
+          <span class="aic-year">2021-Present</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+            </div>
+          </div>
+        </div>
+        <div class="footer-note">NBI offices: Isabela (Ilagan) · Cauayan · Santiago.</div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade custom-modal"
+      id="missionVisionModal"
+      tabindex="-1"
+      aria-labelledby="missionVisionModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; position: relative; padding-top: 1.8rem;">
+            <div class="mission-vision-tabs" role="tablist" aria-label="Mission and Vision tabs">
+              <button type="button" id="missionTabBtn" class="active" role="tab" aria-selected="true" aria-controls="missionVisionContent">Mission</button>
+              <button type="button" id="visionTabBtn" role="tab" aria-selected="false" aria-controls="missionVisionContent">Vision</button>
+            </div>
+            <h5 class="modal-title" id="missionVisionModalLabel">NBI Mission & Vision</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+              style="margin-left: auto;"
+            ></button>
+          </div>
+          <div class="modal-body" style="text-align: left;">
+            <div id="missionVisionContent" style="color: white;">
+              <strong>
+                <ul style="list-style-position: inside; padding-left: 1rem; text-align: left;">
+                  <li>To provide quality</li>
+                  <li>Investigative and forensic services to the people</li>
+                  <li>Through advanced methods and equipment</li>
+                  <li>In the pursuit of truth and justice.</li>
+                </ul>
+              </strong>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade custom-modal"
+      id="officeDetailsModal"
+      tabindex="-1"
+      aria-labelledby="officeDetailsModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="officeDetailsModalLabel">Office Details</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body" style="text-align: left; padding: 2rem 3rem;">
+            <ul style="list-style-type: none; padding: 0; margin: 0; text-align: left;">
+              <li style="text-align: left; margin-bottom: 1.2rem;">
+                  <strong style="color: #ffa101; font-size: 1.1em;">Location:</strong><br>
+                  <span id="modalLocation" style="font-weight: normal; display: inline-block; margin-top: 5px;"></span>
+              </li>
+              <li style="text-align: left; margin-bottom: 1.2rem;">
+                  <strong style="color: #ffa101; font-size: 1.1em;">Contact Number:</strong><br>
+                  <span id="modalContact" style="font-weight: normal; cursor: pointer; color: white; text-decoration: underline; display: inline-block; margin-top: 5px;" title="Click to copy text" onclick="copyContact()"></span>
+                  <span id="copyToast" style="display:none; color: #4CAF50; font-size: 1rem; margin-left: 10px; font-weight: bold;">Copied!</span>
+              </li>
+              <li style="text-align: left; margin-bottom: 1.2rem;">
+                  <strong style="color: #ffa101; font-size: 1.1em;">Email:</strong><br>
+                  <span id="modalEmail" style="font-weight: normal; display: inline-block; margin-top: 5px;"></span>
+              </li>
+              <li style="text-align: left; margin-bottom: 1.2rem;">
+                  <strong style="color: #ffa101; font-size: 1.1em;">Agent In Charge:</strong><br>
+                  <span id="modalAgent" style="font-weight: normal; display: inline-block; margin-top: 5px;"></span>
+              </li>
+            </ul>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Global copy function for the modal
+      window.copyContact = function() {
+        const contactText = document.getElementById('modalContact').innerText;
+        if(contactText && contactText !== "-") {
+            navigator.clipboard.writeText(contactText).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.style.display = 'inline';
+                setTimeout(() => { toast.style.display = 'none'; }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+      };
+
+      (function () {
+        window.addEventListener("load", function () {
+          // --- Elements ---
+          var svgElement = document.getElementById("mapSVG");
+          var leafletDiv = document.getElementById("leafletMap");
+          var resetBtn = document.getElementById("resetViewBtn");
+          var infoPanel = document.getElementById("infoPanel");
+          var isabelaLink = document.getElementById("isabelaLink");
+
+          if (
+            !svgElement ||
+            !leafletDiv ||
+            !resetBtn ||
+            !infoPanel ||
+            !isabelaLink
+          )
+            return;
+
+          // --- SVG Pan/Zoom ---
+          var panZoom = svgPanZoom(svgElement, {
+            zoomEnabled: true,
+            controlIconsEnabled: false,
+            fit: false,
+            center: false,
+            minZoom: 0.3,
+            maxZoom: 10,
+            zoomScaleSensitivity: 0.5,
+            panLimit: "boundary",
+          });
+
+          var initialZoom = 3.2;
+          var initialPan = { x: -450, y: -400 };
+          panZoom.zoom(initialZoom);
+          panZoom.pan(initialPan);
+
+          // --- Leaflet data ---
+          const ilaganCenter = [17.148244853113644, 121.88924543928247];
+
+          const cities = [
+            {
+              name: "Ilagan",
+              coords: ilaganCenter,
+              desc: "Capital of Isabela, <strong>Corn Capital of the Philippines</strong>, home to the world's largest butaka.",
+            },
+          ];
+
+          // Added detailed data structure to power the modal logic
+          const nbiOffices = [
+            {
+              name: "NBI Isabela District Office (Ilagan)",
+              coords: [17.12710649843742, 121.87303166305608],
+              location: "Barangay Osmeña, City of Ilagan, Isabela",
+              contact: "(078) 624-0579/622-3959",
+              email: "isdo@nbi.gov.ph",
+              agent: "Christopher B. Mesa"
+            },
+            {
+              name: "NBI Cauayan Satellite Office",
+              coords: [16.94037091968488, 121.76736876512878],
+              location: "Cauayan City, Isabela",
+              contact: "-",
+              email: "-",
+              agent: "Christopher B. Mesa"
+            },
+            {
+              name: "NBI Santiago Satellite Office",
+              coords: [16.687352524208496, 121.54692593998442],
+              location: "Santiago City, Isabela",
+              modalLocationHtml: `4LANES PLAZA, FOUR LANES, BRGY. MALVAR, CITY OF SANTIAGO, ISABELA <span style="font-weight:bold; color:#ffa101;">(New)</span><br><span style="font-size:0.95em; color:#dddddd;">Santiago City, Isabela <span style="font-weight:bold;">(old)</span></span>`,
+              contact: "-",
+              email: "-",
+              agent: "Christopher B. Mesa"
+            },
+          ];
+
+          const googleLinks = {
+            "NBI Isabela District Office (Ilagan)":
+              "https://www.google.com/maps/place/NBI+Isabela+District+Office/@17.1270125,121.870472,17z/data=!4m6!3m5!1s0x33854276a8debc5d:0x1db8a8644310573e!8m2!3d17.1270125!4d121.8730469!16s%2Fg%2F11cs4lccfb?entry=ttu&g_ep=EgoyMDI2MDMwMi4wIKXMDSoASAFQAw%3D%3D",
+            "NBI Cauayan Satellite Office":
+              "https://www.google.com/maps/dir//16.9403709,121.7673688/@16.9403708,121.7624979,17z/data=!4m6!1m5!3m4!2zMTbCsDU2JzI1LjMiTiAxMjHCsDQ2JzAyLjUiRQ!8m2!3d16.9403709!4d121.7673688?entry=ttu&g_ep=EgoyMDI2MDMwMi4wIKXMDSoASAFQAw%3D%3D",
+            "NBI Santiago Satellite Office":
+              "https://www.google.com/maps/dir//MGPW%2BVP5+National+Bureau+of+Investigation+-+Santiago+Sattelite+Offic,+Maharlika+Highway,+Victory+Norte,+City+of+Santiago,+3311/@16.687147,121.5462286,19z/data=!4m16!1m7!3m6!1s0x3390060295816109:0xfff138f761a1ba56!2sNational+Bureau+of+Investigation+-+Santiago+Sattelite+Offic!8m2!3d16.687147!4d121.5468723!16s%2Fg%2F11f3vnkk5v!4m7!1m0!1m5!1m1!1s0x3390060295816109:0xfff138f761a1ba56!2m2!1d121.5468723!2d16.687147?entry=ttu&g_ep=EgoyMDI2MDMwMi4wIKXMDSoASAFQAw%3D%3D",
+          };
+
+          // Custom icons
+          var cityIcon = L.icon({
+            iconUrl:
+              "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
+            shadowUrl:
+              "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41],
+          });
+
+          var nbiIcon = L.icon({
+            iconUrl:
+              "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
+            shadowUrl:
+              "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41],
+          });
+
+          var leafletInitialised = false;
+          var leafletMap;
+
+          function initLeaflet() {
+            leafletMap = L.map("leafletMap").setView(ilaganCenter, 12);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              attribution:
+                'Â© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            }).addTo(leafletMap);
+
+            cities.forEach((city) => {
+              const marker = L.marker(city.coords, {
+                icon: cityIcon,
+                title: city.name,
+              }).addTo(leafletMap);
+              marker.bindPopup(`<b>${city.name}</b><br>${city.desc}`);
+              marker
+                .bindTooltip(city.name, { permanent: true, direction: "top" })
+                .openTooltip();
+              marker.on("click", () => {
+                leafletMap.flyTo(city.coords, 12, { duration: 1.2 });
+                showCityInfo(city);
+              });
+            });
+
+            nbiOffices.forEach((office) => {
+              const marker = L.marker(office.coords, {
+                icon: nbiIcon,
+                title: office.name,
+              }).addTo(leafletMap);
+              marker.bindPopup(`<b>${office.name}</b><br>${office.location}`);
+              marker
+                .bindTooltip(office.name, {
+                  permanent: true,
+                  direction: "top",
+                  offset: [0, -30],
+                })
+                .openTooltip();
+              marker.on("click", () => {
+                leafletMap.flyTo(office.coords, 14, { duration: 1.2 });
+                showNbiInfo(office);
+              });
+            });
+
+            leafletInitialised = true;
+          }
+
+          function showCityInfo(city) {
+            infoPanel.innerHTML = `
+                    <div class="city-info">
+                        <h2>${city.name}</h2>
+                        <div class="info-card">${city.desc}</div>
+                    </div>
+                    <button class="btn-gold mt-3" id="zoomToIlagan">Zoom to Ilagan</button>
+                `;
+            document
+              .getElementById("zoomToIlagan")
+              ?.addEventListener("click", () => {
+                leafletMap.flyTo(ilaganCenter, 12, { duration: 1.5 });
+                showWelcome();
+              });
+          }
+
+          function showNbiInfo(office) {
+            const googleLink = googleLinks[office.name] || "#";
+            let imageHtml = "";
+            
+            // Generate the correct index for retrieving data to populate the modal
+            const officeIndex = nbiOffices.indexOf(office);
+
+            switch (true) {
+              case office.name.includes("Isabela"):
+                imageHtml =
+                  '<img src="images/NBIISABELABUILDING.png" alt="NBI Isabela Office" style="width:100%; max-width:400px; display:block; margin:10px auto; border-radius:8px;">';
+                break;
+              case office.name.includes("Cauayan"):
+                imageHtml =
+                  '<img src="images/nbicauayan.jpg" alt="NBI Cauayan Satellite Office" style="width:100%; max-width:400px; display:block; margin:10px auto; border-radius:8px;">';
+                break;
+              case office.name.includes("Santiago"):
+                imageHtml =
+                  '<img src="images/nbisantiago.png" alt="NBI Santiago Satellite Office" style="width:100%; max-width:400px; display:block; margin:10px auto; border-radius:8px;">';
+                break;
+              default:
+                imageHtml = "";
+            }
+
+            infoPanel.innerHTML = `
+                    <div class="nbi-info">
+                        <h2>${office.name}</h2>
+                        <div class="info-card mb-3">
+                            <p><b>The location of this office is</b></p>
+                            <p><span class="badge-nbi">${office.location}</span></p> 
+                            ${imageHtml}
+                            
+                            <div class="text-center mt-3">
+                                <button class="btn-gold" id="btnShowDetails" data-bs-toggle="modal" data-bs-target="#officeDetailsModal" data-index="${officeIndex}">
+                                    View Office Details
+                                </button>
+                            </div>
+
+                            <br>
+                            Press the button below to get directions to this office via Google Maps.
+                            <br>
+                            <br>
+                            <a href="${googleLink}" target="_blank" class="btn-gold mt-2">Directions via Google Maps</a>
+                        </div>
+                    </div>
+                    <button class="btn-gold mt-2" id="backToIlagan">Back to Office location overview</button>
+                `;
+
+            // Attach event listener to populate the modal fields with the specific office information before it opens
+            document.getElementById("btnShowDetails")?.addEventListener("click", function() {
+                const idx = this.getAttribute('data-index');
+                const off = nbiOffices[idx];
+                document.getElementById('officeDetailsModalLabel').innerText = off.name;
+                document.getElementById('modalLocation').innerHTML = off.modalLocationHtml || off.location;
+                document.getElementById('modalContact').innerText = off.contact;
+                document.getElementById('modalEmail').innerText = off.email;
+                document.getElementById('modalAgent').innerText = off.agent;
+            });
+
+            document
+              .getElementById("backToIlagan")
+              ?.addEventListener("click", () => {
+                leafletMap.flyTo(ilaganCenter, 12, { duration: 1.5 });
+                showWelcome();
+              });
+          }
+
+          function showWelcome() {
+            infoPanel.innerHTML = `
+                    <div class="city-info">
+                        <h2>NBI OFFICE LOCATIONS</h2>
+                        <div class="info-card">
+                            <p><strong>Press the buttons below to locate the NBI offices in Isabela</strong></p>
+                            <p><span class="badge-nbi">NBI Isabela District Office</span> is in Barangay Osmeña.</p>
+                            <p>NBI Satellite Offices in <span class="badge-nbi">Cauayan</span> and <span class="badge-nbi">Santiago</span> are also shown.</p>
+                            <p class="mt-2"><small>Click any Office marker for details.</small></p>
+                        </div>
+                    </div>
+                    <button class="btn-gold mt-2" id="zoomToNbiIsabela">Go to NBI Isabela</button>
+                    <button class="btn-gold mt-2" id="zoomToNbiCauayan">Go to NBI Cauayan</button>
+                    <button class="btn-gold mt-2" id="zoomToNbiSantiago">Go to NBI Santiago</button>
+                `;
+
+            document
+              .getElementById("zoomToNbiIsabela")
+              ?.addEventListener("click", () => {
+                const office = nbiOffices.find((o) =>
+                  o.name.includes("Isabela"),
+                );
+                if (office) {
+                  leafletMap.flyTo(office.coords, 16, { duration: 1.5 });
+                  setTimeout(() => {
+                    leafletMap.eachLayer((layer) => {
+                      if (
+                        layer instanceof L.Marker &&
+                        layer.getPopup()?.getContent()?.includes("NBI Isabela")
+                      ) {
+                        layer.openPopup();
+                      }
+                    });
+                  }, 1600);
+                }
+              });
+
+            document
+              .getElementById("zoomToNbiCauayan")
+              ?.addEventListener("click", () => {
+                const office = nbiOffices.find((o) =>
+                  o.name.includes("Cauayan"),
+                );
+                if (office) {
+                  leafletMap.flyTo(office.coords, 16, { duration: 1.5 });
+                  setTimeout(() => {
+                    leafletMap.eachLayer((layer) => {
+                      if (
+                        layer instanceof L.Marker &&
+                        layer.getPopup()?.getContent()?.includes("Cauayan")
+                      ) {
+                        layer.openPopup();
+                      }
+                    });
+                  }, 1600);
+                }
+              });
+
+            document
+              .getElementById("zoomToNbiSantiago")
+              ?.addEventListener("click", () => {
+                const office = nbiOffices.find((o) =>
+                  o.name.includes("Santiago"),
+                );
+                if (office) {
+                  leafletMap.flyTo(office.coords, 16, { duration: 1.5 });
+                  setTimeout(() => {
+                    leafletMap.eachLayer((layer) => {
+                      if (
+                        layer instanceof L.Marker &&
+                        layer.getPopup()?.getContent()?.includes("Santiago")
+                      ) {
+                        layer.openPopup();
+                      }
+                    });
+                  }, 1600);
+                }
+              });
+          }
+
+          // If mission/vision modal is injected in body, keep toggle behavior.
+          const missionVisionContent = document.getElementById('missionVisionContent');
+          const missionTabBtn = document.getElementById('missionTabBtn');
+          const visionTabBtn = document.getElementById('visionTabBtn');
+
+          const missionHtml = `
+            <strong>
+              <ul style="list-style-position: inside; padding-left: 1rem; text-align: left;">
+                <li>To provide quality</li>
+                <li>Investigative and forensic services to the people</li>
+                <li>Through advanced methods and equipment</li>
+                <li>In the pursuit of truth and justice.</li>
+              </ul>
+            </strong>
+          `;
+
+          const visionHtml = `
+            <strong>
+              <ul style="list-style-position: inside; padding-left: 1rem; text-align: left;">
+                <li>A world class investigative institution</li>
+                <li>Dynamic, trusted, respected and committed</li>
+                <li>To the high ideals of law and order.</li>
+              </ul>
+            </strong>
+          `;
+
+          function setMissionTab() {
+            if (!missionVisionContent) return;
+            missionVisionContent.style.opacity = '0';
+            setTimeout(() => {
+              missionVisionContent.innerHTML = missionHtml;
+              missionVisionContent.style.opacity = '1';
+            }, 100);
+            missionTabBtn?.classList.add('active');
+            visionTabBtn?.classList.remove('active');
+            document.getElementById('missionVisionModalLabel').innerText = 'NBI Mission';
+          }
+
+          function setVisionTab() {
+            if (!missionVisionContent) return;
+            missionVisionContent.style.opacity = '0';
+            setTimeout(() => {
+              missionVisionContent.innerHTML = visionHtml;
+              missionVisionContent.style.opacity = '1';
+            }, 100);
+            visionTabBtn?.classList.add('active');
+            missionTabBtn?.classList.remove('active');
+            document.getElementById('missionVisionModalLabel').innerText = 'NBI Vision';
+          }
+
+          missionTabBtn?.addEventListener('click', setMissionTab);
+          visionTabBtn?.addEventListener('click', setVisionTab);
+
+          setMissionTab();
+
+          // --- Click on Isabela overlay: switch to Leaflet ---
+          isabelaLink.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            svgElement.style.display = "none";
+            leafletDiv.style.display = "block";
+
+            if (!leafletInitialised) {
+              initLeaflet();
+            }
+
+            showWelcome();
+          });
+
+          // --- Reset button: return to SVG map ---
+          resetBtn.addEventListener("click", function () {
+            if (leafletDiv.style.display === "block") {
+              leafletDiv.style.display = "none";
+              svgElement.style.display = "block";
+              panZoom.zoom(initialZoom);
+              panZoom.pan(initialPan);
+              infoPanel.innerHTML = `
+                         <div class="city-info">
+              <h2>HISTORY</h2>
+              <div class="info-card">
+    <div class="info-card-header">
+      <h3>NATIONAL BUREAU OF INVESTIGATION - ISABELA DISTRICT OFFICE (NBI-ISDO)</h3>
+    </div>
+
+    <div class="info-card-body">
+      <p>The National Bureau of Investigation is the premier investigative agency of the Republic of the Philippines. It starts as the Division of Investigation on November 13, 1936 by virtue of Commonwealth Act No. 181. It was a Division under the Department of Justice.</p>
+
+      <p>On June 19, 1947, Republic Act 157 was passed by the Congress creating the Bureau of Investigation. On October 4, 1947, the Bureau of Investigation was renamed the National Bureau of Investigation expanding at the same time its scopes, powers and functions and on June 23, 2016, RA 10867 was passed by the Congress to modernize, re-organize and expand its scopes, powers and functions.</p>
+
+      <p>This building was then erected with the help of His Excellency President Ferdinand E. Marcos. It was inaugurated on July 6, 1979 as the National Bureau of Investigation Cagayan Valley Regional Office (NBI-CAVRO) under the incumbency of Jolly R. Bugarin as the Director of the National Bureau of Investigation.</p>
+
+      <p>Further, this Office is the original seat of the NBI-CAVRO and it was initially known as the Northeastern Luzon Regional Office (NBI-NELRO) in 1960 with its first Chief, Atty Carlos Villamor. Two (2) District Offices were opened, the Tuguegarao Sub-Office(TUGSO) and the Bayombong District Office (BAYDO) both under the command of NBI-CAVRO.</p>
+
+      <p>Pursuant to the Department of Justice Department Circular No. 046 dated July 27, 2012, the NBI-CAVRO has Investigative / Administrative Jurisdiction over the entire the Cagayan Valley Region (Region 02) namely; Cagayan, Isabela, Nueva Vizcaya, Quirino, and Batanes including the three (3) Provinces of Cordillera Administrative Region (CAR) namely; Apayao, Kalinga and Ifugao.</p>
+
+      <p>The NBI field office named as NBI Tuguegarao Sub-Office, which eventually became the Tuguegarao District Office (TUGDO), was first established in Tuguegarao City, Cagayan headed by Agent-In-Charge Franklin M. Javier on July 1, 1993 during the stewardship of NBI Director Epimaco A. Velasco and under the administration of President Fidel V. Ramos.</p>
+
+      <p>However, on November 13, 2001, pursuant to Administrative Order No. 13 Series of 2001 issued by then NBI Director Reynaldo G. Wycoco, it sets the transfer of Cagayan Valley Regional Office from City of Ilagan, Isabela to Tuguegarao City, Cagayan.</p>
+
+      <p>The NBI Tuguegarao District Office (TUGDO) in Tuguegarao City, Cagayan was transferred to City of Ilagan, Isabela and was thereafter renamed as the NBI Isabela District Office (ISDO) to serve the people of the Province of Isabela.</p>
+    </div>
+
+    <div class="aic-container">
+      <div class="aic-intro">
+        Hereunder are the Agents-In-Charge (AIC) who have unselfishly served with utmost dedication for the NBI-Isabela District Office, to wit:
+      </div>
+      
+      <div class="aic-grid">
+        <div class="aic-item">
+          <span class="aic-name">ATTY. CARLOS VILLAMOR</span>
+          <span class="aic-year">1960</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. CONSTANTINO SP. JOSON</span>
+          <span class="aic-year">2003-2005</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. RAMON BALMACEDA</span>
+          <span class="aic-year">1963</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. NORMAN A. TALOZA</span>
+          <span class="aic-year">2005-2010</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. JOSE MARIANO</span>
+          <span class="aic-year">1966</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">PEDRO C. ROQUE JR., CPA</span>
+          <span class="aic-year">2010-2012</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. SALVADOR MERCADO</span>
+          <span class="aic-year">1970</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">PAUL GINO D. RIVERA, CPA</span>
+          <span class="aic-year">2012-2016</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">FRANKLIN M. JAVIER, CPA</span>
+          <span class="aic-year">1993-2001</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">TIM TIMOTEO J. REJANO, CPA</span>
+          <span class="aic-year">2016-2021</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">ATTY. MARIO F. SISON</span>
+          <span class="aic-year">2001-2003</span>
+        </div>
+        <div class="aic-item">
+          <span class="aic-name">CHRISTOPHER B. MESA, CPA, MBA</span>
+          <span class="aic-year">2021-Present</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+                    `;
+            } else {
+              panZoom.zoom(initialZoom);
+              panZoom.pan(initialPan);
+            }
+          });
+        });
+      })();
+    </script>
+          <footer class="quick-access-footer">
+      <div class="footer-content">
+        <h4>Quick Access</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="isabelaofficemap.html">Isabela Offices</a>
+          <a href="divisionsandservices.html">Divisions & Services</a>
+          <a href="directors.html">Directors</a>
+          <a href="citizenscharter.html">Citizen's Charter</a>
+          <a href="freedomofinformation.html">Freedom of Information</a>
+          <a href="gad.html">GAD</a>
+          <a href="opendata.html">Open Data</a>
+          <a href="https://clearance.nbi.gov.ph/" target="_blank" rel="noopener noreferrer">Apply for Clearance</a>
+        </div>
+        <div class="footer-note">
+          © 2026 National Bureau of Investigation. All rights reserved.
+        </div>
+      </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+    <script>
+      const backToTopButton = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (!backToTopButton) return;
+        backToTopButton.style.display = window.scrollY > 400 ? 'flex' : 'none';
+      });
+      backToTopButton?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,46 @@
+/* ===== DIVISIONS & DIRECTORS PAGE SPECIFIC STYLES ===== */
+
+.divisions-container {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  margin-top: 60px;
+  margin-bottom: 60px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+}
+
+.division-page h3 {
+  color: var(--nbi-black);
+  font-weight: 700;
+  border-bottom: 3px solid var(--nbi-gold);
+  padding-bottom: 8px;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.division-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.division-page table th {
+  background-color: rgb(0, 51, 102);
+  color: white;
+  padding: 12px;
+  border: 1px solid rgb(204, 204, 204);
+}
+
+.division-page table td {
+  padding: 12px;
+  border: 1px solid rgb(204, 204, 204);
+  transition: background-color 0.2s;
+  vertical-align: middle;
+}
+
+.division-page table tbody tr:hover {
+  background-color: rgb(240, 248, 255);
+}

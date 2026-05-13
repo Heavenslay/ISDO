@@ -1,0 +1,266 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NBI · Citizen's Charter</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/charter-styles.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg custom-navbar" style="overflow: visible">
+      <div class="container-fluid" style="position: relative; overflow: visible">
+        <div style="display: flex; align-items: center; width: 100%">
+          
+          <div style="position: relative; padding-right: 20px; overflow: visible; margin-left: 100px;">
+            <a class="navbar-brand" href="index.html" style="padding: 0; margin: 0; position: relative; z-index: 10; display: inline-block; transform: translateY(5px);">
+              <img
+                src="images/nbi-logo.png"
+                alt="Logo"
+                width="450"
+                height="150"
+                style="display: block; margin-bottom: -40px"
+                onerror="this.onerror = null; this.src = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22450%22%20height%3D%22150%22%20viewBox%3D%220%200%20450%20150%22%3E%3Crect%20width%3D%22450%22%20height%3D%22150%22%20fill%3D%22%233A0A0A%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFD966%22%20font-size%3D%2230%22%20font-weight%3D%22bold%22%3ENBI%3C%2Ftext%3E%3C%2Fsvg%3E';"
+              />
+            </a>
+          </div>
+
+          <div class="collapse navbar-collapse show" id="navbarSupportedContent" style="flex-grow: 0">
+            <ul class="navbar-nav" style="flex-direction: row; gap: 10px">
+              
+                 <li class="nav-item">
+                <a class="navbar-red-btn" href="index.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="navbar-red-btn" href="isabelaofficemap.html">Isabela Offices</a>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle navbar-red-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  About
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="divisionsandservices.html">Divisions and Services</a></li>
+                  <li><a class="dropdown-item" href="directors.html">Directors</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle navbar-red-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Transparancy Seal                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="citizenscharter.html">Citizen's Charter</a></li>
+                  <li><a class="dropdown-item" href="freedomofinformation.html">Freedom of Information</a></li>
+                  <li><a class="dropdown-item" href="gad.html">GAD</a></li>
+                  <li><a class="dropdown-item" href="opendata.html">Open Data</a></li>
+                </ul>
+              </li>
+              
+              <li class="nav-item">
+                <a class="navbar-red-btn" href="https://clearance.nbi.gov.ph/" target="_blank" rel="noopener noreferrer">Apply for Clearance</a>
+              </li>
+              <li class="nav-item">
+                <button class="navbar-red-btn" data-bs-toggle="modal" data-bs-target="#missionVisionModal">Mission & Vision</button>
+              </li>
+            </ul>
+          </div>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" style="margin-left: auto">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container-xl charter-container">
+      
+      <div class="titleCon mb-4 border-bottom pb-3 border-warning">
+        <h1 class="entry-title fw-bold" style="color: #770b0b;">NBI Citizen's Charter</h1>
+        <p class="text-muted mb-0">Select a document from the sidebar to view our service standards, certifications, and compliances.</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-3 col-md-4 mb-4">
+          <div class="pdf-sidebar list-group" id="pdf-list">
+            
+            <a class="list-group-item list-group-item-action" 
+               data-pdf-url="documents/2025-NBI-CART.pdf">
+               2025 NBI CART
+            </a>
+
+            <a class="list-group-item list-group-item-action active" 
+               data-pdf-url="documents/2025-CITIZENS-CHARTER-HANDBOOK-1st-EDITION.pdf">
+               2025 Citizen's Charter Handbook (1st Edition)
+            </a>
+            
+            
+            <a class="list-group-item list-group-item-action" 
+               data-pdf-url="documents/2025-ZERO-BACKLOG-CERTIFICATION.pdf">
+               2025 Zero Backlog Certification
+            </a>
+            
+            <a class="list-group-item list-group-item-action" 
+               data-pdf-url="documents/2025-CERTIFICATE-OF-COMPLIANCE.pdf">
+               2025 Certificate of Compliance
+            </a>
+
+            <a class="list-group-item list-group-item-action" 
+               data-pdf-url="documents/ARTA-ZERO-BACKLOG-AND-CERTIFICATE-OF-COMPLIANCE.pdf">
+               ARTA Zero Backlog and Certificate of Compliance (2016)
+            </a>
+
+          </div>
+        </div>
+
+        <div class="col-lg-9 col-md-8">
+          <div class="pdf-viewer-wrapper">
+            <iframe 
+              id="pdf-viewer" 
+              class="pdf-frame" 
+              src="documents/2025-CITIZENS-CHARTER-HANDBOOK-1st-EDITION.pdf" 
+              title="PDF Document Viewer">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div
+      class="modal fade custom-modal"
+      id="missionVisionModal"
+      tabindex="-1"
+      aria-labelledby="missionVisionModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; position: relative; padding-top: 1.8rem;">
+            <div class="mission-vision-tabs" role="tablist" aria-label="Mission and Vision tabs">
+              <button type="button" id="missionTabBtn" class="active" role="tab" aria-selected="true" aria-controls="missionVisionContent">Mission</button>
+              <button type="button" id="visionTabBtn" role="tab" aria-selected="false" aria-controls="missionVisionContent">Vision</button>
+            </div>
+            <h5 class="modal-title" id="missionVisionModalLabel">NBI Mission</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+              style="margin-left: auto;"
+            ></button>
+          </div>
+          <div class="modal-body" style="text-align: left;">
+            <div id="missionVisionContent" style="color: white;">
+              <strong>
+                <ul style="list-style-position: inside; padding-left: 1rem; text-align: left;">
+                  <li>To provide quality</li>
+                  <li>Investigative and forensic services to the people</li>
+                  <li>Through advanced methods and equipment</li>
+                  <li>In the pursuit of truth and justice.</li>
+                </ul>
+              </strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+      function setMissionTab() {
+        const missionContent = `\n          <strong>\n            <ul style="list-style-position: inside; padding-left: 1rem; text-align: left;">\n              <li>To provide quality</li>\n              <li>Investigative and forensic services to the people</li>\n              <li>Through advanced methods and equipment</li>\n              <li>In the pursuit of truth and justice.</li>\n            </ul>\n          </strong>`;
+        document.getElementById('missionVisionModalLabel').textContent = 'NBI Mission';
+        document.getElementById('missionVisionContent').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('missionVisionContent').innerHTML = missionContent;
+          document.getElementById('missionVisionContent').style.opacity = '1';
+        }, 150);
+
+        document.getElementById('missionTabBtn').classList.add('active');
+        document.getElementById('visionTabBtn').classList.remove('active');
+      }
+
+      function setVisionTab() {
+        const visionContent = `\n          <strong>\n            <ul style="list-style-position: inside; padding-left: 1rem; text-align: left;">\n              <li>An effective, efficient and responsive NBI</li>\n              <li>Committed to uphold the rule of law</li>\n              <li>Maintaining the highest standard of professionalism</li>\n              <li>With accountability and integrity</li>\n            </ul>\n          </strong>`;
+        document.getElementById('missionVisionModalLabel').textContent = 'NBI Vision';
+        document.getElementById('missionVisionContent').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('missionVisionContent').innerHTML = visionContent;
+          document.getElementById('missionVisionContent').style.opacity = '1';
+        }, 150);
+
+        document.getElementById('visionTabBtn').classList.add('active');
+        document.getElementById('missionTabBtn').classList.remove('active');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setMissionTab();
+
+        const missionVisionModal = document.getElementById('missionVisionModal');
+        if (missionVisionModal) {
+          missionVisionModal.addEventListener('show.bs.modal', setMissionTab);
+        }
+
+        document.getElementById('missionTabBtn').addEventListener('click', setMissionTab);
+        document.getElementById('visionTabBtn').addEventListener('click', setVisionTab);
+
+        // PDF functionality
+        const pdfLinks = document.querySelectorAll('#pdf-list .list-group-item');
+        const pdfViewer = document.getElementById('pdf-viewer');
+
+        pdfLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            // Remove 'active' class from all links
+            pdfLinks.forEach(item => item.classList.remove('active'));
+            
+            // Add 'active' class to the clicked link
+            this.classList.add('active');
+
+            // Get the PDF URL and update the iframe source
+            const pdfUrl = this.getAttribute('data-pdf-url');
+            if(pdfUrl) {
+              pdfViewer.src = pdfUrl;
+            }
+          });
+        });
+      });
+    </script>
+          <footer class="quick-access-footer">
+      <div class="footer-content">
+        <h4>Quick Access</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="isabelaofficemap.html">Isabela Offices</a>
+          <a href="divisionsandservices.html">Divisions & Services</a>
+          <a href="directors.html">Directors</a>
+          <a href="citizenscharter.html">Citizen's Charter</a>
+          <a href="freedomofinformation.html">Freedom of Information</a>
+          <a href="gad.html">GAD</a>
+          <a href="opendata.html">Open Data</a>
+          <a href="https://clearance.nbi.gov.ph/" target="_blank" rel="noopener noreferrer">Apply for Clearance</a>
+        </div>
+        <div class="footer-note">
+          © 2026 National Bureau of Investigation. All rights reserved.
+        </div>
+      </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+    <script>
+      const backToTopButton = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (!backToTopButton) return;
+        backToTopButton.style.display = window.scrollY > 400 ? 'flex' : 'none';
+      });
+      backToTopButton?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+</body>
+</html>
+
+
